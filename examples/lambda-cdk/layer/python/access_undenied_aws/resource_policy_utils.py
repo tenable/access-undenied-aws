@@ -21,11 +21,11 @@ def _get_ecr_resource_policy(
         "ecr", region_name=region
     ).get_repository_policy(repositoryName=(arn_match.group("resource_id")))
     return common.Policy(
-        attachment_target_arn=repository_policy_response["ARN"],
+        attachment_target_arn=resource.arn,
         attachment_target_type="Resource: ECR Repository",
         policy_name="ECRRepositoryResourcePolicy",
         policy_arn="/".join([resource.arn, "ECRRepositoryResourcePolicy"]),
-        policy_document=repository_policy_response["ResourcePolicy"],
+        policy_document=repository_policy_response["policyText"],
         policy_type=common.PolicyType.RESOURCE_POLICY,
     )
 
@@ -208,7 +208,7 @@ def get_resource_policy(
         if service_name == "ecr":
             return _get_ecr_resource_policy(
                 arn_match,
-                config.session,
+                resource_account_session,
                 region,
                 event_permission_data_.resource,
             )
