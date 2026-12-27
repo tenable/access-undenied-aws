@@ -207,7 +207,7 @@ def get_resource_policy(
         if service_name == "ecr":
             return _get_ecr_resource_policy(
                 arn_match,
-                config.session,
+                resource_account_session,
                 region,
                 event_permission_data_.resource,
             )
